@@ -101,7 +101,7 @@
     .card-tag { font-size: 0.75rem; color: var(--accent); font-weight: 600; text-transform: uppercase; margin-bottom: 6px; }
     .card h3 { font-size: 1.15rem; margin-bottom: 10px; }
     .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; flex: 1; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .tags span {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -110,8 +110,148 @@
       font-size: 0.78rem;
       color: #cbd5e1;
     }
-    .card-link { font-size: 0.9rem; font-weight: 600; color: var(--accent); }
-    .card-link:hover { text-decoration: underline; }
+
+    /* Project cover + gallery trigger */
+    .card-cover {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 190px;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: #0b1120;
+      cursor: pointer;
+      overflow: hidden;
+      font: inherit;
+      color: inherit;
+    }
+    .card-cover:disabled { cursor: default; }
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-bottom: 0;
+      transition: transform 0.3s;
+      display: block;
+    }
+    .card-cover:not(:disabled):hover img { transform: scale(1.04); }
+    .card-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .cover-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: linear-gradient(135deg, #0b1120, #172036);
+    }
+
+    /* Lightbox gallery */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      background: rgba(2, 6, 23, 0.97);
+      backdrop-filter: blur(6px);
+    }
+    .lb.open { display: flex; }
+    body.lb-lock { overflow: hidden; }
+    .lb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+    .lb-title { font-weight: 600; font-size: 1rem; }
+    .lb-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .lb-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 76px;
+    }
+    .lb-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      background: #0b1120;
+    }
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-foot { padding: 14px 20px 20px; text-align: center; }
+    .lb-caption { font-size: 0.95rem; margin-bottom: 4px; }
+    .lb-count { color: var(--muted); font-size: 0.82rem; margin-bottom: 12px; }
+    .lb-thumbs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .lb-thumb {
+      width: 64px;
+      height: 44px;
+      padding: 0;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0b1120;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: 0.2s;
+    }
+    .lb-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lb-thumb:hover { opacity: 1; }
+    .lb-thumb.active { border-color: var(--accent); opacity: 1; }
+    .lb.single .lb-prev, .lb.single .lb-next, .lb.single .lb-thumbs { display: none; }
+
+    @media (max-width: 600px) {
+      .lb-stage { padding: 0 12px; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+      .lb-btn { width: 40px; height: 40px; background: rgba(15, 23, 42, 0.85); }
+      .lb-thumb { width: 52px; height: 36px; }
+    }
 
     /* Skills */
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
@@ -195,7 +335,7 @@
         I bridge responsive web development with machine learning and data analytics to turn complex data into intuitive applications.
       </p>
       <div class="btn-group">
-        <a href="resume.pdf" target="_blank" class="btn btn-primary">Download Resume (PDF)</a>
+        <a href="resume.pdf" download="Resume_Nurul_Umairah_Suhana.pdf" class="btn btn-primary">Download Resume (PDF)</a>
         <a href="https://github.com/umairahsuhana" target="_blank" class="btn btn-outline">GitHub Profile</a>
         <a href="https://my.linkedin.com/in/umairah-suhana-0a4732330" target="_blank" class="btn btn-outline">LinkedIn</a>
       </div>
@@ -210,7 +350,10 @@
       <div class="grid">
         <!-- Project 1 -->
         <article class="card">
-          <img src="fyp-dashboard.png" alt="Hybrid Student Performance Monitoring System Dashboard">
+          <button class="card-cover" type="button" data-project="fyp" aria-label="View screenshots: Hybrid Student Performance Monitoring System">
+            <img src="fyp-dashboard.png" alt="Hybrid Student Performance Monitoring System">
+            <span class="cover-badge" hidden></span>
+          </button>
           <div class="card-body">
             <span class="card-tag">Final Year Project • ML & Web</span>
             <h3>Hybrid Student Performance Monitoring System</h3>
@@ -223,13 +366,15 @@
               <span>SVM & Naïve Bayes</span>
               <span>HTML/CSS</span>
             </div>
-            <a href="https://github.com/umairahsuhana" target="_blank" class="card-link">View Repository &rarr;</a>
           </div>
         </article>
 
         <!-- Project 2 -->
         <article class="card">
-          <img src="awanreka.png" alt="AwanReka SME Website">
+          <button class="card-cover" type="button" data-project="awanreka" aria-label="View screenshots: AwanReka SME Website">
+            <img alt="AwanReka SME Website">
+            <span class="cover-badge" hidden></span>
+          </button>
           <div class="card-body">
             <span class="card-tag">Commercial Internship • Web Dev</span>
             <h3>AwanReka SME Web Showcase</h3>
@@ -242,13 +387,15 @@
               <span>PHP</span>
               <span>CSS3</span>
             </div>
-            <a href="https://awanreka.com" target="_blank" class="card-link">Visit Live Site &rarr;</a>
           </div>
         </article>
 
         <!-- Project 3 -->
         <article class="card">
-          <img src="powerbi-hotel.png" alt="Hotel Booking Demand Power BI Dashboard">
+          <button class="card-cover" type="button" data-project="hotel" aria-label="View screenshots: Hotel Booking Demand Power BI Dashboard">
+            <img alt="Hotel Booking Demand Power BI Dashboard">
+            <span class="cover-badge" hidden></span>
+          </button>
           <div class="card-body">
             <span class="card-tag">Data Analytics • BI</span>
             <h3>Hotel Booking Demand & Cancellation Analytics</h3>
@@ -261,13 +408,15 @@
               <span>Data Modeling</span>
               <span>Excel</span>
             </div>
-            <a href="https://github.com/umairahsuhana" target="_blank" class="card-link">View Project Files &rarr;</a>
           </div>
         </article>
 
         <!-- Project 4 -->
         <article class="card">
-          <img src="campusmart.png" alt="CampusMart Web Application">
+          <button class="card-cover" type="button" data-project="campusmart" aria-label="View screenshots: CampusMart Web Application">
+            <img src="campusmart.png" alt="CampusMart Web Application">
+            <span class="cover-badge" hidden></span>
+          </button>
           <div class="card-body">
             <span class="card-tag">Full-Stack Web Application</span>
             <h3>CampusMart Student E-Marketplace</h3>
@@ -280,7 +429,6 @@
               <span>JavaScript</span>
               <span>HTML/CSS</span>
             </div>
-            <a href="https://github.com/umairahsuhana" target="_blank" class="card-link">View Source Code &rarr;</a>
           </div>
         </article>
       </div>
@@ -347,9 +495,182 @@
 
   <footer>
     <div class="container">
-      <p>&copy; 2026 Nurul Umairah Suhana Binti Khaliluddin. Built with HTML & CSS.</p>
+      <p>&copy; 2026 Nurul Umairah Suhana Binti Khaliluddin. Built with HTML, CSS &amp; JavaScript.</p>
     </div>
   </footer>
+
+  <!-- Image gallery (lightbox) -->
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project screenshots" aria-hidden="true">
+    <div class="lb-head">
+      <div class="lb-title" id="lbTitle"></div>
+      <button class="lb-btn" id="lbClose" type="button" aria-label="Close gallery">&times;</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous image">&#8249;</button>
+      <img class="lb-img" id="lbImg" alt="">
+      <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next image">&#8250;</button>
+    </div>
+    <div class="lb-foot">
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="lb-count" id="lbCount"></div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       PROJECT GALLERIES
+       Add or remove screenshots here. Each project shows the images that
+       actually exist in the repo; any file that is missing is skipped
+       automatically, so nothing breaks while you upload them one by one.
+       Put the images in the "images" folder (file names are case-sensitive).
+       The order below is the order the user sees (e.g. the website flow).
+       ===================================================================== */
+    const PROJECTS = {
+      fyp: {
+        title: 'Hybrid Student Performance Monitoring System',
+        images: [
+          { src: 'fyp-dashboard.png',               caption: 'Lecturer dashboard' },
+          { src: 'images/fyp/2-cohort-risk.png',    caption: 'Student risk levels by course cohort' },
+          { src: 'images/fyp/3-feedback.png',       caption: 'Student feedback view' },
+          { src: 'images/fyp/4-roadmap.png',        caption: 'Precautionary roadmap' },
+          { src: 'images/fyp/5-student-form.png',   caption: 'Student feedback form' }
+        ]
+      },
+      awanreka: {
+        title: 'AwanReka SME Web Showcase',
+        images: [
+          { src: 'awanreka.png',                     caption: 'Home page' },
+          { src: 'images/awanreka/2-services.png',   caption: 'Services section' },
+          { src: 'images/awanreka/3-mobile.png',     caption: 'Mobile view' }
+        ]
+      },
+      hotel: {
+        title: 'Hotel Booking Demand & Cancellation Analytics',
+        images: [
+          { src: 'powerbi-hotel.png',                caption: 'Dashboard overview' },
+          { src: 'images/hotel/2-seasonality.png',   caption: 'Seasonal occupancy trends' },
+          { src: 'images/hotel/3-cancellations.png', caption: 'Cancellation analysis' }
+        ]
+      },
+      campusmart: {
+        title: 'CampusMart Student E-Marketplace',
+        images: [
+          { src: 'campusmart.png',                       caption: 'Marketplace' },
+          { src: 'images/campusmart/2-login.png',        caption: 'Login and student verification' },
+          { src: 'images/campusmart/3-listing.png',      caption: 'Add a product listing' },
+          { src: 'images/campusmart/4-details.png',      caption: 'Product details' }
+        ]
+      }
+    };
+
+    (function () {
+      const lb = document.getElementById('lightbox');
+      const imgEl = document.getElementById('lbImg');
+      const titleEl = document.getElementById('lbTitle');
+      const capEl = document.getElementById('lbCaption');
+      const countEl = document.getElementById('lbCount');
+      const thumbsEl = document.getElementById('lbThumbs');
+      const stage = document.getElementById('lbStage');
+      let list = [], idx = 0, opener = null;
+
+      const loads = src => new Promise(res => {
+        const i = new Image();
+        i.onload = () => res(true);
+        i.onerror = () => res(false);
+        i.src = src;
+      });
+
+      function show(n) {
+        idx = (n + list.length) % list.length;
+        const item = list[idx];
+        imgEl.src = item.src;
+        imgEl.alt = item.caption || '';
+        capEl.textContent = item.caption || '';
+        countEl.textContent = (idx + 1) + ' / ' + list.length;
+        [...thumbsEl.children].forEach((t, i) => t.classList.toggle('active', i === idx));
+        // preload neighbours
+        [idx + 1, idx - 1].forEach(k => { const p = new Image(); p.src = list[(k + list.length) % list.length].src; });
+      }
+
+      function open(key, startAt, trigger) {
+        const p = PROJECTS[key];
+        if (!p || !p.loaded || !p.loaded.length) return;
+        list = p.loaded;
+        opener = trigger || null;
+        titleEl.textContent = p.title;
+        thumbsEl.innerHTML = '';
+        list.forEach((item, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'lb-thumb';
+          b.setAttribute('aria-label', 'Show image ' + (i + 1));
+          const t = document.createElement('img');
+          t.src = item.src; t.alt = '';
+          b.appendChild(t);
+          b.addEventListener('click', () => show(i));
+          thumbsEl.appendChild(b);
+        });
+        lb.classList.toggle('single', list.length < 2);
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('lb-lock');
+        show(startAt || 0);
+        document.getElementById('lbClose').focus();
+      }
+
+      function close() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('lb-lock');
+        imgEl.removeAttribute('src');
+        if (opener) opener.focus();
+      }
+
+      document.getElementById('lbClose').addEventListener('click', close);
+      document.getElementById('lbPrev').addEventListener('click', () => show(idx - 1));
+      document.getElementById('lbNext').addEventListener('click', () => show(idx + 1));
+      // click on the dark area (not on the image or buttons) closes
+      stage.addEventListener('click', e => { if (e.target === stage) close(); });
+
+      document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft' && list.length > 1) show(idx - 1);
+        else if (e.key === 'ArrowRight' && list.length > 1) show(idx + 1);
+      });
+
+      // swipe on touch screens
+      let x0 = null;
+      stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', e => {
+        if (x0 === null || list.length < 2) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) show(dx < 0 ? idx + 1 : idx - 1);
+        x0 = null;
+      });
+
+      // Check which images exist, then set up each project card
+      Object.keys(PROJECTS).forEach(async key => {
+        const p = PROJECTS[key];
+        const ok = await Promise.all(p.images.map(i => loads(i.src)));
+        p.loaded = p.images.filter((_, n) => ok[n]);
+        const btn = document.querySelector('.card-cover[data-project="' + key + '"]');
+        if (!btn) return;
+        if (!p.loaded.length) {
+          btn.disabled = true;
+          btn.innerHTML = '<div class="cover-placeholder">Screenshots coming soon</div>';
+          return;
+        }
+        const cover = btn.querySelector('img');
+        cover.src = p.loaded[0].src;
+        const badge = btn.querySelector('.cover-badge');
+        badge.textContent = p.loaded.length > 1 ? 'View ' + p.loaded.length + ' screenshots' : 'View screenshot';
+        badge.hidden = false;
+        btn.addEventListener('click', () => open(key, 0, btn));
+      });
+    })();
+  </script>
 
 </body>
 </html>
